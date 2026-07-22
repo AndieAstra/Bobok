@@ -2,7 +2,11 @@
 
 A browser-based 3D remake of the classic Konami arcade game, built with Three.js.
 
-## Play
+**Play on the hub:** https://mark-e-mark-1.github.io/Mark-e-Mark/3d-frogger/
+
+**Source:** https://github.com/Mark-e-Mark-1/3d-frogger
+
+## Play locally
 
 ```bash
 npm install
@@ -10,6 +14,8 @@ npm run dev
 ```
 
 Open the local URL Vite prints (usually `http://localhost:5173`). Click **Start Game** once to unlock audio.
+
+> Note: production builds use `base: '/Mark-e-Mark/3d-frogger/'` for GitHub Pages. For a standalone deploy, change `vite.config.ts` accordingly.
 
 ## Controls
 
