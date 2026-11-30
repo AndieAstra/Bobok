@@ -11,6 +11,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+
+<!-- ========================================================================================================= -->
+
+<!-- This is my Test model -->
+
+    <!-- <script type="module" src="/main.js"></script> -->
+
+<!-- ========================================================================================================= -->
+
+<!---- This is the main code of the Toad game -->
+
     <div id="app">
       <canvas id="game-canvas"></canvas>
 
@@ -47,22 +58,27 @@
 
       <div id="overlay" class="overlay">
         <div class="panel">
-          <p class="eyebrow">Konami classic · reimagined</p>
-          <h1>3D FROGGER</h1>
-          <p class="tagline">Cross the road. Ride the river. Fill every home.</p>
+
+          <p class="eyebrow">Matching Game</p>
+
+          <h1>Bobok</h1>
+
+          <p class="tagline">Cross the river Yaqui and match the words.</p>
+
           <ul class="howto">
             <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to hop</li>
             <li>On mobile: swipe or use the pad</li>
-            <li>Fill all five homes before time runs out</li>
+            <li>Goal: Fill all five homes before time runs out</li>
           </ul>
           <button id="start-btn" class="cta" type="button">Start Game</button>
           <p class="hint">Click once to enable sound</p>
-          <p class="hint"><a id="all-apps" href="../">All Apps</a></p>
         </div>
       </div>
 
       <div id="message" class="message hidden"></div>
     </div>
+
     <script type="module" src="/src/main.ts"></script>
+
   </body>
 </html>

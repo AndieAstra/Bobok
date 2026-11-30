@@ -11,9 +11,13 @@
   "devDependencies": {
     "@types/three": "^0.183.1",
     "typescript": "~5.9.3",
-    "vite": "^7.2.4"
+    "vite": "^7.2.4",
+    "vite-plugin-glsl": "^1.6.4"
   },
   "dependencies": {
-    "three": "^0.183.1"
+    "three": "^0.183.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
