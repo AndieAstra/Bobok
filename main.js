@@ -48,7 +48,7 @@ scene.add(dirLight);
 // 6. Load a GLB model
 const loader = new GLTFLoader();
 loader.load(
-  './src/assets/scene.glb',
+  './src/assets/scene.gltf',
   (gltf) => {
     const model = gltf.scene;
     model.scale.set(1, 1, 1);       // Adjust model scale
