@@ -16,7 +16,29 @@
 
 <!-- This is my Test model -->
 
-    <script type="module" src="/main.js"></script>
+    <!-- <script type="module" src="/main.js"></script> -->
+
+     <div id="container">
+        <canvas id="canvas"></canvas>
+        
+        <div id="controls-info">
+            <h2>Controls</h2>
+            <ul>
+                <li><strong>W/A/S/D</strong> - Move Forward/Left/Backward/Right</li>
+                <li><strong>Arrow Keys</strong> - Rotate Camera (Look Around)</li>
+                <li><strong>V</strong> - Toggle View (First/Third Person)</li>
+                <li><strong>Shift</strong> - Sprint (faster movement)</li>
+                <li><strong>Space</strong> - Move Up</li>
+                <li><strong>C</strong> - Move Down</li>
+            </ul>
+            <div id="view-mode">View: First Person</div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="main.js"></script>
 
 <!-- ========================================================================================================= -->
 

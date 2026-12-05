@@ -9,6 +9,13 @@ Developing games in ThreeJS [https://threejs.org/manual/#game]
 
 Controlling Camera and Loading Rotating GLB Model w/ 3JS [https://medium.com/@ertugrulyaman99/controlling-the-camera-and-loading-a-glb-model-with-three-js-65d0532cc61a]
 
+Touchscreen Input for My WASD Character Controller (Three.js, React Three Fiber) [https://www.youtube.com/watch?v=tZdL6pOLToE]
+
+Simple Demo for WASD camera switch [https://github.com/brindas562/KBC-3d-navigation/tree/main]
+
+
+
+
 
 
 /---------------------------------------------------------------------------/
