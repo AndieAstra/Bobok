@@ -13,9 +13,11 @@ Touchscreen Input for My WASD Character Controller (Three.js, React Three Fiber)
 
 Simple Demo for WASD camera switch [https://github.com/brindas562/KBC-3d-navigation/tree/main]
 
+Simple 3rd Person adding a body 3JS [https://jsfiddle.net/vrmeup/gx1wt6qm/]
 
+THIS [https://codepen.io/HoraceShmorace/pen/XWegwxE]
 
-
+https://github.com/simondevyoutube/ThreeJS_Tutorial_ThirdPersonCamera/tree/main
 
 
 /---------------------------------------------------------------------------/
