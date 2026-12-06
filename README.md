@@ -13,6 +13,8 @@ npm install
 npm run dev
 ```
 
+To host, use -- --host
+
 Open the local URL Vite prints (usually `http://localhost:5173`). Click **Start Game** once to unlock audio.
 
 > Note: production builds use `base: '/Mark-e-Mark/3d-frogger/'` for GitHub Pages. For a standalone deploy, change `vite.config.ts` accordingly.
