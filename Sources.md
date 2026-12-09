@@ -13,10 +13,11 @@ Controlling Camera and Loading Rotating GLB Model w/ 3JS [https://medium.com/@er
 
 Moving GLB 3JS Example [https://codepen.io/HoraceShmorace/pen/XWegwxE]
 
-Moving GLB 3JS Example 2 [https://github.com/simondevyoutube/ThreeJS_Tutorial_ThirdPersonCamera/tree/main]
+Moving GLB 3JS Example 2 [https://github.com/simondevyoutube/ThreeJS_Tutorial_ThirdPersonCamera/tree/main] + [https://www.youtube.com/watch?v=EkPfhzIbp2g]
 
 GLTF Viewer [https://gltf-viewer.donmccurdy.com]
 
+3JS fbx texture fix []
 
 ---------------------------------------------------------------------------------------
 

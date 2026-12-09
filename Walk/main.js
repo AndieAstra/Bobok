@@ -16,6 +16,7 @@ class BasicCharacterControllerProxy {
 
 
 class BasicCharacterController {
+
   constructor(params) {
     this._Init(params);
   }
@@ -35,17 +36,23 @@ class BasicCharacterController {
     this._LoadModels();
   }
 
-  // Need to figure out HOW to add back textures, and animate PROPERLY
-
   _LoadModels() {
-
     const loader = new FBXLoader();
-    loader.setPath('./resources/toad/');
-    loader.load('toad.fbx', (fbx) => {
-      fbx.scale.setScalar(0.01);
-      fbx.traverse(c => {
+    const textureLoader = new THREE.TextureLoader();
+    const toadTexture = textureLoader.load('./resources/toad/textures/texture.png');
+    toadTexture.colorSpace = THREE.SRGBColorSpace;
+
+        loader.setPath('./resources/toad/');
+        loader.load('toad.fbx', (fbx) => {
+          fbx.scale.setScalar(0.01);
+        fbx.traverse(c => {
+      if (c.isMesh) {
         c.castShadow = true;
-      });
+        c.material.map = toadTexture;
+        c.material.needsUpdate = true;
+        c.material.shininess = 0;
+      }
+    });
 
       this._target = fbx;
       this._params.scene.add(this._target);
@@ -70,28 +77,10 @@ class BasicCharacterController {
       const loader = new FBXLoader(this._manager);
       loader.setPath('./resources/toad/');
       loader.load('walk.fbx', (a) => { _OnLoad('walk', a); });
+      loader.load('run.fbx', (a) => { _OnLoad('run', a); });
       loader.load('idle.fbx', (a) => { _OnLoad('idle', a); });
+      loader.load('jump.fbx', (a) => { _OnLoad('jump', a); });
     });
-    
-
-      // const loader = new GLTFLoader();
-      // loader.load(
-      //   './resources/toad/toady.gltf',
-      //   ( gltf ) => {
-      //     // called when the resource is loaded
-      //     scene.add( gltf.scene );
-      //   },
-      //   ( xhr ) => {
-      //     // called while loading is progressing
-      //     console.log( `${( xhr.loaded / xhr.total * 100 )}% loaded` );
-      //   },
-      //   ( error ) => {
-      //     // called when loading has errors
-      //     console.error( 'An error happened', error );
-      //   },
-      // );
-    
-    
   }
 
   get Position() {
@@ -134,9 +123,9 @@ class BasicCharacterController {
       acc.multiplyScalar(2.0);
     }
 
-    // if (this._stateMachine._currentState.Name == 'dance') {
-    //   acc.multiplyScalar(0.0);
-    // }
+    if (this._stateMachine._currentState.Name == 'jump') {
+      acc.multiplyScalar(0.0);
+    }
 
     if (this._input._keys.forward) {
       velocity.z += acc.z * timeInSeconds;
@@ -217,9 +206,9 @@ class BasicCharacterControllerInput {
       case 32: // SPACE
         this._keys.space = true;
         break;
-      case 16: // SHIFT
-        this._keys.shift = true;
-        break;
+      // case 16: // SHIFT
+      //   this._keys.shift = true;
+      //   break;
     }
   }
 
@@ -240,9 +229,9 @@ class BasicCharacterControllerInput {
       case 32: // SPACE
         this._keys.space = false;
         break;
-      case 16: // SHIFT
-        this._keys.shift = false;
-        break;
+      // case 16: // SHIFT
+      //   this._keys.shift = false;
+      //   break;
     }
   }
 };
@@ -292,6 +281,8 @@ class CharacterFSM extends FiniteStateMachine {
   _Init() {
     this._AddState('idle', IdleState);
     this._AddState('walk', WalkState);
+    this._AddState('run', RunState);
+    this._AddState('jump', JumpState);
   }
 };
 
@@ -305,6 +296,58 @@ class State {
   Exit() {}
   Update() {}
 };
+
+
+class JumpState extends State {
+  constructor(parent) {
+    super(parent);
+
+    this._FinishedCallback = () => {
+      this._Finished();
+    }
+  }
+
+  get Name() {
+    return 'jump';
+  }
+
+  Enter(prevState) {
+    const curAction = this._parent._proxy._animations['jump'].action;
+    const mixer = curAction.getMixer();
+    mixer.addEventListener('finished', this._FinishedCallback);
+
+    if (prevState) {
+      const prevAction = this._parent._proxy._animations[prevState.Name].action;
+
+      curAction.reset();  
+      curAction.setLoop(THREE.LoopOnce, 1);
+      curAction.clampWhenFinished = true;
+      curAction.crossFadeFrom(prevAction, 0.2, true);
+      curAction.play();
+    } else {
+      curAction.play();
+    }
+  }
+
+  _Finished() {
+    this._Cleanup();
+    this._parent.SetState('idle');
+  }
+
+  _Cleanup() {
+    const action = this._parent._proxy._animations['jump'].action;
+    
+    action.getMixer().removeEventListener('finished', this._CleanupCallback);
+  }
+
+  Exit() {
+    this._Cleanup();
+  }
+
+  Update(_) {
+  }
+};
+
 
 class WalkState extends State {
   constructor(parent) {
@@ -322,14 +365,14 @@ class WalkState extends State {
 
       curAction.enabled = true;
 
-      // if (prevState.Name == 'run') {
-      //   const ratio = curAction.getClip().duration / prevAction.getClip().duration;
-      //   curAction.time = prevAction.time * ratio;
-      // } else {
-      //   curAction.time = 0.0;
-      //   curAction.setEffectiveTimeScale(1.0);
-      //   curAction.setEffectiveWeight(1.0);
-      // }
+      if (prevState.Name == 'run') {
+        const ratio = curAction.getClip().duration / prevAction.getClip().duration;
+        curAction.time = prevAction.time * ratio;
+      } else {
+        curAction.time = 0.0;
+        curAction.setEffectiveTimeScale(1.0);
+        curAction.setEffectiveWeight(1.0);
+      }
 
       curAction.crossFadeFrom(prevAction, 0.5, true);
       curAction.play();
@@ -341,17 +384,66 @@ class WalkState extends State {
   Exit() {
   }
 
-  // Update(timeElapsed, input) {
-  //   if (input._keys.forward || input._keys.backward) {
-  //     if (input._keys.shift) {
-  //       this._parent.SetState('run');
-  //     }
-  //     return;
-  //   }
+  Update(timeElapsed, input) {
+    if (input._keys.forward || input._keys.backward) {
+      if (input._keys.shift) {
+        this._parent.SetState('run');
+      }
+      return;
+    }
 
-  //   this._parent.SetState('idle');
-  // }
+    this._parent.SetState('idle');
+  }
 };
+
+
+class RunState extends State {
+  constructor(parent) {
+    super(parent);
+  }
+
+  get Name() {
+    return 'run';
+  }
+
+  Enter(prevState) {
+    const curAction = this._parent._proxy._animations['run'].action;
+    if (prevState) {
+      const prevAction = this._parent._proxy._animations[prevState.Name].action;
+
+      curAction.enabled = true;
+
+      if (prevState.Name == 'walk') {
+        const ratio = curAction.getClip().duration / prevAction.getClip().duration;
+        curAction.time = prevAction.time * ratio;
+      } else {
+        curAction.time = 0.0;
+        curAction.setEffectiveTimeScale(1.0);
+        curAction.setEffectiveWeight(1.0);
+      }
+
+      curAction.crossFadeFrom(prevAction, 0.5, true);
+      curAction.play();
+    } else {
+      curAction.play();
+    }
+  }
+
+  Exit() {
+  }
+
+  Update(timeElapsed, input) {
+    if (input._keys.forward || input._keys.backward) {
+      if (!input._keys.shift) {
+        this._parent.SetState('walk');
+      }
+      return;
+    }
+
+    this._parent.SetState('idle');
+  }
+};
+
 
 class IdleState extends State {
   constructor(parent) {
@@ -380,13 +472,13 @@ class IdleState extends State {
   Exit() {
   }
 
-  // Update(_, input) {
-  //   if (input._keys.forward || input._keys.backward) {
-  //     this._parent.SetState('walk');
-  //   } else if (input._keys.space) {
-  //     this._parent.SetState('dance');
-  //   }
-  // }
+  Update(_, input) {
+    if (input._keys.forward || input._keys.backward) {
+      this._parent.SetState('walk');
+    } else if (input._keys.space) {
+      this._parent.SetState('jump');
+    }
+  }
 };
 
 
