@@ -76,10 +76,10 @@ class BasicCharacterController {
 
       const loader = new FBXLoader(this._manager);
       loader.setPath('./resources/toad/');
-      loader.load('walk.fbx', (a) => { _OnLoad('walk', a); });
-      loader.load('run.fbx', (a) => { _OnLoad('run', a); });
-      loader.load('idle.fbx', (a) => { _OnLoad('idle', a); });
-      loader.load('jump.fbx', (a) => { _OnLoad('jump', a); });
+      loader.load('jump4.fbx', (a) => { _OnLoad('walk', a); });
+      loader.load('jump4.fbx', (a) => { _OnLoad('run', a); });
+      loader.load('jump4.fbx', (a) => { _OnLoad('idle', a); });
+      loader.load('jump4.fbx', (a) => { _OnLoad('jump', a); });
     });
   }
 
