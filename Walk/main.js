@@ -43,7 +43,7 @@ class BasicCharacterController {
     toadTexture.colorSpace = THREE.SRGBColorSpace;
 
         loader.setPath('./resources/toad/');
-        loader.load('jump5.fbx', (fbx) => {
+        loader.load('toad.fbx', (fbx) => {
           fbx.scale.setScalar(0.01);
         fbx.traverse(c => {
       if (c.isMesh) {
@@ -78,10 +78,10 @@ class BasicCharacterController {
 // --------------------------------------------------------------------------------------------------------------------------------
       const loader = new FBXLoader(this._manager);
       loader.setPath('./resources/toad/');
-      loader.load('jump4.fbx', (a) => { _OnLoad('walk', a); });
-      loader.load('jump4.fbx', (a) => { _OnLoad('run', a); });
-      loader.load('jump5.fbx', (a) => { _OnLoad('idle', a); });
-      loader.load('jump5.fbx', (a) => { _OnLoad('jump', a); });
+      loader.load('walk.fbx', (a) => { _OnLoad('walk', a); });
+      // loader.load('jump4.fbx', (a) => { _OnLoad('run', a); });
+      loader.load('idle2.fbx', (a) => { _OnLoad('idle', a); });
+      loader.load('jump6.fbx', (a) => { _OnLoad('jump', a); });
     });
   }
 
