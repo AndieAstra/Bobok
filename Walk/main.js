@@ -43,7 +43,7 @@ class BasicCharacterController {
     toadTexture.colorSpace = THREE.SRGBColorSpace;
 
         loader.setPath('./resources/toad/');
-        loader.load('toad.fbx', (fbx) => {
+        loader.load('jump5.fbx', (fbx) => {
           fbx.scale.setScalar(0.01);
         fbx.traverse(c => {
       if (c.isMesh) {
@@ -73,13 +73,15 @@ class BasicCharacterController {
           action: action,
         };
       };
-
+// --------------------------------------------------------------------------------------------------------------------------------
+// Okay, with Blender you NEED to match the exported animation with the SAME name as the listed items: walk, run, idle, jump!!!
+// --------------------------------------------------------------------------------------------------------------------------------
       const loader = new FBXLoader(this._manager);
       loader.setPath('./resources/toad/');
       loader.load('jump4.fbx', (a) => { _OnLoad('walk', a); });
       loader.load('jump4.fbx', (a) => { _OnLoad('run', a); });
-      loader.load('jump4.fbx', (a) => { _OnLoad('idle', a); });
-      loader.load('jump4.fbx', (a) => { _OnLoad('jump', a); });
+      loader.load('jump5.fbx', (a) => { _OnLoad('idle', a); });
+      loader.load('jump5.fbx', (a) => { _OnLoad('jump', a); });
     });
   }
 
